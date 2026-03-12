@@ -10,5 +10,8 @@
 sty/ieeetran.bst
 **:mshield
 **:Zone.Identifier
+**.png
+**Thumbs.db
+**.Chn
 Makefile
 __pycache__/**
