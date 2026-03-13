@@ -48,7 +48,7 @@ def scl(dat_list, factor) -> list:
     return [factor*dat for dat in dat_list]
 
     
-isotopes = ["22Na", "54Mn", "60Co", "133Ba", "137CS"]
+isotopes = ["22Na", "54Mn", "60Co", "133Ba", "137"]
 bg_spec = get_spec_cps("dat/Calibration/background(15MIN).Spe")
 bg_chan = np.array([i for i in range(len(bg_spec))])
 iso_specs = {}
@@ -62,7 +62,7 @@ iso_cals = { # keV / channel
     "54Mn" : 834.8 / 115,
     "60Co" : 1173.2 / iso_specs["60Co"].argmax(),
     "133Ba" : 356 / 50.5,
-    "137Cs" : 661.657 / iso_specs["137CS"].argmax()
+    "137Cs" : 661.657 / iso_specs["137"].argmax()
 }
 
 calraws = [iso_cals[key] for key in iso_cals]
@@ -88,8 +88,22 @@ for iso in isotopes:
     plt.plot(bg_chan, iso_spec, label=f"{iso}")
 
 # plt.plot(bg_chan, iso_specs["54Mn"], label="Mn-54")
-# plt.plot(bg_chan, iso_specs["137CS"], label="Cs-137")
+# plt.plot(bg_chan, iso_specs["137"], label="Cs-137")
 plt.xlabel("Channel Number")
 plt.ylabel("Counts per second")
 plt.legend()
 plt.show()
+
+
+# Full Energy Gamma
+# Backscatter Peak
+# Compton Edge
+# Single-escape peak
+# Double-escape peak
+plot_markers = {
+    "137Cs":{
+        "Full-energy gamma peak": 661.657
+    }
+}
+
+target = "137Cs"
