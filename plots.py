@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import scipy.stats as stat
 
-SKIP_SPEC = 3 #First 10 entries seem to correspond to negative energy?
+SKIP_SPEC = 0 #First 10 entries seem to correspond to negative energy?
 
 def get_spec_cps(path, crop=300):
     with open(path, 'r') as file:
@@ -83,7 +83,7 @@ print(f"Calibration coeff: {calmean}+-{calsdev} keV/bin")
 # plt.legend()
 # plt.show()
 
-# bg_chan = np.array([i for i in range(len(bg_spec))])
+bg_chan = np.array([i for i in range(len(bg_spec))])
 # # plt.plot(bg_chan, bg_spec, label="Background")
 # for iso in isotopes:
 #     iso_spec = iso_specs[iso]
@@ -219,9 +219,127 @@ iso_cent = { # bins
     "22Na":[172.89, np.nan],
     "60Co":[158.19, 179.67],
     "54Mn":114.76,
-    "133Ba":[50.96, 13.51, 17.90, 41.43, np.nan],
+    "133Ba":[50.96, 41.43, 41.43, np.nan],
     "Unknown":91.12
 }
+
+cal_E = {
+    "137Cs":661.657,
+    "22Na":[1274.5, 511],
+    "60Co":[1173.2, 1332.5],
+    "54Mn":834.8,
+    "133Ba":[356.0, 30.85, 81, 276, 302],
+    # "Unknown":661
+}
+cal_cent = { # bins
+    "137Cs":92.11,
+    "22Na":[172.89, 71.60],
+    "60Co":[158.19, 179.67],
+    "54Mn":114.76,
+    "133Ba":[50.96, 13.51, 17.90, 41.43, 41.43],
+    # "Unknown":91.12
+}
+
+# Calibration round 2: linear regression]
+cal_El = []
+cal_cl = []
+for iso in cal_E:
+    E = cal_E[iso]
+    cent = cal_cent[iso]
+    
+    if type(E) is not list:
+        E = [E]
+        cent = [cent]
+    # for Ei in E: 
+    for i in range(len(E)):
+        Ei = E[i]
+        ci = (cent[i] - SKIP_SPEC)
+        cal_El.append(Ei)
+        cal_cl.append(ci)
+
+cal_El = np.array(cal_El)
+cal_cl = np.array(cal_cl)
+cal_reg = stat.linregress(cal_cl, cal_El)
+mcal = cal_reg.slope
+bcal = cal_reg.intercept
+r2cal = cal_reg.rvalue**2
+
+# plt.scatter(cal_cl, cal_El, label="Identifiable Peaks")
+# for iso in cal_E:
+#     plt.scatter(cal_cent[iso], cal_E[iso], label=f"{iso}, identified")
+# plt.plot(cal_cl, cal_cl*mcal + bcal, label=f"Linear Fit (m={mcal:.3f}, b={bcal:.3f}, r²={r2cal:.3f})")
+# plt.xlabel("Peak Centroid (bin)")
+# plt.ylabel("Expected Peak Energy (keV)")
+# plt.legend()
+# plt.show()
+
+spec_Ecal = bg_chan*mcal + bcal
+print(f"Calibrated: m={mcal:.3f}, b={bcal:.3f}")
+plot_tomark = {
+    # "137Cs":"fcb",
+    # "22Na":["fbcam", "c"],
+    # "60Co":["fcb", "fbcs"],
+    # "54Mn":"fc",
+    # "133Ba":["fb"] + ["f"]*4,
+    # "Unknown":"fcb"
+    "Background":["f"]*2
+}
+iso_specs["Background"] = bg_spec
+cal_E["Background"] = np.array([90.43, 197.96]) * mcal + bcal
+cal_E["Unknown"] = 661.657
+
+plot_markers = {}
+for iso in plot_tomark:
+    m = plot_tomark[iso]
+    E = cal_E[iso]
+    marks = {}
+    plot_markers[iso] = marks
+    if type(E) is list or type(E) is np.ndarray:
+        El = E
+        ml = m
+        for i in range(len(El)):
+            E = El[i]
+            m = ml[i]
+            plot_markers[iso] = marks
+            if iso == "Background":
+                if 'f' in m: marks[f"Full-energy gamma ({E:.2f}+-7.69 keV)"] = E
+            else:
+                if 'f' in m: marks[f"{E} keV Full-energy gamma"] = E
+            if 'b' in m: marks[f"{E} keV Backscatter"] = get_compton_Egp(E, PI)
+            if 'c' in m: marks[f"{E} keV Compton edge"] = get_compton_Ee(E, PI)
+            if 's' in m: marks[f"{E} keV Single escape"] = E - mec2
+            if 'd' in m: marks[f"{E} keV Double escape"] = E - 2*mec2
+            if 'a' in m: marks["Annihilation (511 keV)"] = mec2
+            if 'm' in m: marks[f"{E} keV Sum ({E+mec2} keV)"] = E+mec2
+    else:
+        if iso == "Unknown":
+            if 'f' in m: marks[f"Full-energy gamma (654.67+-7.69 keV)"] = E
+        elif iso == "Background":
+            if 'f' in m: marks[f"Full-energy gamma ({E:.2f}+-7.69 keV)"] = E
+        else:
+            if 'f' in m: marks[f"Full-energy gamma ({E} keV)"] = E
+        if 'b' in m: marks["Backscatter"] = get_compton_Egp(E, PI)
+        if 'c' in m: marks["Compton edge"] = get_compton_Ee(E, PI)
+        if 's' in m: marks["Single escape"] = E - mec2
+        if 'd' in m: marks["Double escape"] = E - 2*mec2
+        if 'a' in m: marks["Annihilation (511 keV)"] = mec2
+
+for target in plot_tomark:
+    spec = iso_specs[target]
+    pois = plot_markers[target]
+    ci = 0
+
+    plt.plot(spec_Ecal, spec, label=target, c=f"C{ci}")
+    # plt.fill_betweenx(spec, bg_chan*(calmean-calsdev), bg_chan*(calmean+calsdev), label="Calibration Uncertainty", alpha=0.4)
+    for poi in pois:
+        ci+=1
+        vbar(pois[poi], label=poi, c=f"C{ci}")
+    plt.xlabel("Channel Number")
+    plt.ylabel("Counts per second")
+    plt.legend()
+    plt.show()
+
+
 Rlist = []
 Elist = []
 El2 = []
@@ -230,8 +348,7 @@ Ilist = []
 time_y = 9 # 9 years from 2017 to 2026
 for iso in iso_E:
     # cal = iso_cals[iso]
-    cal = calmean
-    err = cal
+    err = mcal
     E = iso_E[iso]
     fwhm = iso_fwhm[iso]
     I = iso_fwhm[iso]
@@ -245,136 +362,138 @@ for iso in iso_E:
     # for Ei in E: 
     for i in range(len(E)):
         Ei = E[i]
-        fi = fwhm[i] * cal
-        ci = (cent[i] - SKIP_SPEC) * cal
+        fi = fwhm[i] * mcal
+        ci = (cent[i] - SKIP_SPEC) * mcal + bcal
         Ii = I[i] # Don't multiply by bin width bc it's a histogram not direct function of energy
+        if Ei == 511:
+            continue # Not a photopeak
         if not iso=="Unknown":
             lamb_y = np.log(2) / iso_hly[iso]
             dec_corr = np.exp( time_y * lamb_y)
-            print(f"Corrected by {dec_corr}")
+            # print(f"Corrected by {dec_corr}")
             Ii *= dec_corr
             El2.append(Ei)
             clist.append(ci)
             Ilist.append(Ii)
-            print(f"{iso}, {Ei}: {Ii}")
+            # print(f"{iso}, {Ei}: {Ii}")
         # else: 
         #     continue
-        if not Ei == 511:
+        # if not Ei == 511:
             # fwhm, I, cent = get_FWHM_I_cent(iso_specs[iso], Ei/cal, cal)
-            sigma = fwhm_to_sigma(fi)
-            if not np.isnan(fi):
-                print(f"{iso_tex[iso]} & {Ei}~keV & ${ci:.2f}\\pm{cal:.2f}$~keV & {fi:.2f}~keV & {sigma:.2f} \\\\")
-                R = fi / ci
-                Rlist.append(R)
-                Elist.append(ci)
-            else:
-                print(f"{iso_tex[iso]} & {Ei}~keV & \\na & \\na & \\na \\\\")
-plt.scatter(El2, Ilist, label="Observed Photopeaks")
-plt.xlabel("Expected Energy (keV)")
-plt.ylabel("Intensity (Counts per second, decay corrected to 2017)")
-plt.legend()
-plt.show()
-
-Elist = np.array(Elist)
-Rlist = np.array(Rlist)
-print(Elist)
-print(Rlist)
-res = stat.linregress(np.log(Elist), np.log(Rlist))
-m = res.slope
-b = res.intercept
-x = np.array([min(np.log(Elist)), max(np.log(Elist))])
-plt.scatter(np.log(np.array(Elist)), np.log(Rlist), label="Observed Photopeaks")
-plt.plot(x, m*x+b, label=f"Linear Regression, Slope: {m:3f}", c="C1")
-plt.xlabel("Log Observed Centroid Energy (ln(keV))")
-plt.ylabel("Log Observed Resolution (ln(keV))")
-plt.legend()
-plt.show()
-
-
-
-
-plot_markers = {}
-for iso in plot_tomark:
-    m = plot_tomark[iso]
-    E = iso_E[iso]
-    marks = {}
-    plot_markers[iso] = marks
-    if type(E) is list:
-        El = E
-        ml = m
-        for i in range(len(El)):
-            E = El[i]
-            m = ml[i]
-            plot_markers[iso] = marks
-            if 'f' in m: marks[f"{E} keV Full-energy gamma"] = E
-            if 'b' in m: marks[f"{E} keV Backscatter"] = get_compton_Egp(E, PI)
-            if 'c' in m: marks[f"{E} keV Compton edge"] = get_compton_Ee(E, PI)
-            if 's' in m: marks[f"{E} keV Single escape"] = E - mec2
-            if 'd' in m: marks[f"{E} keV Double escape"] = E - 2*mec2
-            if 'a' in m: marks["Annihilation (511 keV)"] = mec2
-            if 'm' in m: marks[f"{E} keV Sum ({E+mec2} keV)"] = E+mec2
-    else:
-        if iso == "Unknown":
-            if 'f' in m: marks[f"Full-energy gamma (645-663 keV)"] = E
+        sigma = fwhm_to_sigma(fi)
+        if not np.isnan(fi):
+            print(f"{iso_tex[iso]} & {Ei}~keV & ${ci:.2f}\\pm{mcal:.2f}$~keV & {fi:.2f}~keV & {sigma:.2f} \\\\")
+            R = fi / ci
+            Rlist.append(R)
+            Elist.append(ci)
         else:
-            if 'f' in m: marks[f"Full-energy gamma ({E} keV)"] = E
-        if 'b' in m: marks["Backscatter"] = get_compton_Egp(E, PI)
-        if 'c' in m: marks["Compton edge"] = get_compton_Ee(E, PI)
-        if 's' in m: marks["Single escape"] = E - mec2
-        if 'd' in m: marks["Double escape"] = E - 2*mec2
-        if 'a' in m: marks["Annihilation (511 keV)"] = mec2
+            print(f"{iso_tex[iso]} & {Ei}~keV & \\na & \\na & \\na \\\\")
+# plt.scatter(El2, Ilist, label="Observed Photopeaks")
+# plt.xlabel("Expected Energy (keV)")
+# plt.ylabel("Intensity (Counts per second, decay corrected to 2017)")
+# plt.legend()
+# plt.show()
 
-plot_markers_old = {
-    "137Cs":{
-        "Backscatter Peak": get_compton_Egp(661.657, PI),
-        "Compton Edge": get_compton_Ee(661.657, PI),
-        "Full-energy gamma Peak": 661.657,
-        # "Single-escape peak": mec2,
-        # "Double-escape peak": 2*mec2,
-    },
-    "22Na":{
-        "Full-energy gamma Peak": 1274.5,
-        "Backscatter Peak": get_compton_Egp(1274.5, PI),
-        "Compton Edge": get_compton_Ee(1274.5, PI), 
-        "Single-escape Peak": singE(1274.5),
-        "Double-escape Peak": doubE(1274.5),
-        "Annihilation Peak": mec2,
-    },
-    "60Co":{
-        "Full-energy gamma Peak": 1173.2,
-        "Backscatter Peak": get_compton_Egp(1173.2, PI),
-        "Compton Edge": get_compton_Ee(1173.2, PI), 
-        "Single-escape Peak": mec2,
-        "Double-escape Peak": 2*mec2
-    },
-    "54Mn":{
-        "Full-energy gamma Peak": 834.8,
-        "Backscatter Peak": get_compton_Egp(834.8, PI),
-        "Compton Edge": get_compton_Ee(834.8, PI), 
-        # "Single-escape Peak": mec2,
-        # "Double-escape Peak": 2*mec2
-    },
-    "133Ba":{
-        "Full-energy gamma Peak": 356,
-        "Backscatter Peak": get_compton_Egp(356, PI),
-        "Compton Edge": get_compton_Ee(356, PI), 
-        # "Single-escape Peak": mec2,
-        # "Double-escape Peak": 2*mec2
-    },
-}
+# Elist = np.array(Elist)
+# Rlist = np.array(Rlist)
+# print(Elist)
+# print(Rlist)
+# res = stat.linregress(np.log(Elist), np.log(Rlist))
+# m = res.slope
+# b = res.intercept
+# x = np.array([min(np.log(Elist)), max(np.log(Elist))])
+# plt.scatter(np.log(np.array(Elist)), np.log(Rlist), label="Observed Photopeaks")
+# plt.plot(x, m*x+b, label=f"Linear Regression, Slope: {m:3f}", c="C1")
+# plt.xlabel("Log Observed Centroid Energy (ln(keV))")
+# plt.ylabel("Log Observed Resolution (ln(keV))")
+# plt.legend()
+# plt.show()
 
-# target = "60Co"
-for target in plot_tomark:
-    spec = iso_specs[target]
-    pois = plot_markers[target]
-    ci = 0
 
-    plt.plot(bg_chan*iso_cals[target], spec, label=target, c=f"C{ci}")
-    # plt.fill_betweenx(spec, bg_chan*(calmean-calsdev), bg_chan*(calmean+calsdev), label="Calibration Uncertainty", alpha=0.4)
-    for poi in pois:
-        ci+=1
-        vbar(pois[poi], label=poi, c=f"C{ci}")
-    plt.xlabel("Channel Number")
-    plt.ylabel("Counts per second")
-    plt.legend()
-    plt.show()
+
+
+# plot_markers = {}
+# for iso in plot_tomark:
+#     m = plot_tomark[iso]
+#     E = iso_E[iso]
+#     marks = {}
+#     plot_markers[iso] = marks
+#     if type(E) is list:
+#         El = E
+#         ml = m
+#         for i in range(len(El)):
+#             E = El[i]
+#             m = ml[i]
+#             plot_markers[iso] = marks
+#             if 'f' in m: marks[f"{E} keV Full-energy gamma"] = E
+#             if 'b' in m: marks[f"{E} keV Backscatter"] = get_compton_Egp(E, PI)
+#             if 'c' in m: marks[f"{E} keV Compton edge"] = get_compton_Ee(E, PI)
+#             if 's' in m: marks[f"{E} keV Single escape"] = E - mec2
+#             if 'd' in m: marks[f"{E} keV Double escape"] = E - 2*mec2
+#             if 'a' in m: marks["Annihilation (511 keV)"] = mec2
+#             if 'm' in m: marks[f"{E} keV Sum ({E+mec2} keV)"] = E+mec2
+#     else:
+#         if iso == "Unknown":
+#             if 'f' in m: marks[f"Full-energy gamma (645-663 keV)"] = E
+#         else:
+#             if 'f' in m: marks[f"Full-energy gamma ({E} keV)"] = E
+#         if 'b' in m: marks["Backscatter"] = get_compton_Egp(E, PI)
+#         if 'c' in m: marks["Compton edge"] = get_compton_Ee(E, PI)
+#         if 's' in m: marks["Single escape"] = E - mec2
+#         if 'd' in m: marks["Double escape"] = E - 2*mec2
+#         if 'a' in m: marks["Annihilation (511 keV)"] = mec2
+
+# plot_markers_old = {
+#     "137Cs":{
+#         "Backscatter Peak": get_compton_Egp(661.657, PI),
+#         "Compton Edge": get_compton_Ee(661.657, PI),
+#         "Full-energy gamma Peak": 661.657,
+#         # "Single-escape peak": mec2,
+#         # "Double-escape peak": 2*mec2,
+#     },
+#     "22Na":{
+#         "Full-energy gamma Peak": 1274.5,
+#         "Backscatter Peak": get_compton_Egp(1274.5, PI),
+#         "Compton Edge": get_compton_Ee(1274.5, PI), 
+#         "Single-escape Peak": singE(1274.5),
+#         "Double-escape Peak": doubE(1274.5),
+#         "Annihilation Peak": mec2,
+#     },
+#     "60Co":{
+#         "Full-energy gamma Peak": 1173.2,
+#         "Backscatter Peak": get_compton_Egp(1173.2, PI),
+#         "Compton Edge": get_compton_Ee(1173.2, PI), 
+#         "Single-escape Peak": mec2,
+#         "Double-escape Peak": 2*mec2
+#     },
+#     "54Mn":{
+#         "Full-energy gamma Peak": 834.8,
+#         "Backscatter Peak": get_compton_Egp(834.8, PI),
+#         "Compton Edge": get_compton_Ee(834.8, PI), 
+#         # "Single-escape Peak": mec2,
+#         # "Double-escape Peak": 2*mec2
+#     },
+#     "133Ba":{
+#         "Full-energy gamma Peak": 356,
+#         "Backscatter Peak": get_compton_Egp(356, PI),
+#         "Compton Edge": get_compton_Ee(356, PI), 
+#         # "Single-escape Peak": mec2,
+#         # "Double-escape Peak": 2*mec2
+#     },
+# }
+
+# # target = "60Co"
+# for target in plot_tomark:
+#     spec = iso_specs[target]
+#     pois = plot_markers[target]
+#     ci = 0
+
+#     plt.plot(bg_chan*iso_cals[target], spec, label=target, c=f"C{ci}")
+#     # plt.fill_betweenx(spec, bg_chan*(calmean-calsdev), bg_chan*(calmean+calsdev), label="Calibration Uncertainty", alpha=0.4)
+#     for poi in pois:
+#         ci+=1
+#         vbar(pois[poi], label=poi, c=f"C{ci}")
+#     plt.xlabel("Channel Number")
+#     plt.ylabel("Counts per second")
+#     plt.legend()
+#     plt.show()

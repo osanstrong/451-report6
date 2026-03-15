@@ -73,7 +73,11 @@ In this section, we detail the results of both experiments.
 % Calibration coeff: 7.258585555427746+-0.1480902921667787 keV/bin
 % Actually 8.081042927973467+-0.4010545838324704 keV/bin
 
-Using the highest full-energy photopeak identifiable on each known spectrum, we found a mean calibration coefficient of 8.081 keV per bin, with standard deviation 0.401 keV per bin.\footnote{This is excluding a blank region of exactly 10 bins observed at the start of every spectrum.}\\
+% Using the highest full-energy photopeak identifiable on each known spectrum, we found a mean calibration coefficient of 8.081 keV per bin, with standard deviation 0.401 keV per bin.\footnote{This is excluding a blank region of exactly 10 bins observed at the start of every spectrum.}\\
+Taking identifiable peaks on the known spectra, and comparing them to expected energy values, we applied a linear regression of expected energy and channel number, which can be seen in \figref{cal_reg}.
+We found a calibration coefficient $m$ of 7.686~keV per bin, and an offset $b$ of -45.651~keV.\\  
+
+\defplot{cal_reg}{The peaks identified on measured spectra, compared to their theoretical energy values.}
 
 Using this calibration coefficient, we observed several predicted features in each spectrum.
 \figref{spec_22Na} compares the observed spectrum of the \NaSrc sample to its expected features, \figref{spec_54Mn} for \MnSrc, \figref{spec_60Co} for \CoSrc, \figref{spec_133Ba} for \BaSrc, and \figref{spec_137Cs} for \CsSrc.\\
@@ -95,24 +99,34 @@ The properties of peaks corresponding to expected photopeaks for each isotope ar
     \label{tab:peaks}
     \begin{tabular}{cc|ccc}
 Isotope & $E$~keV & Centroid (keV) & FWHM (keV) & $\sigma$~(keV) \\
-\CsSrc & 661.657~keV & $663.53\pm8.08$~keV & 64.08~keV & 27.21 \\
-\NaSrc & 1274.5~keV & $1316.32\pm8.08$~keV & 90.99~keV & 38.64 \\
-\CoSrc & 1173.2~keV & $1197.53\pm8.08$~keV & 75.40~keV & 32.02 \\
-\CoSrc & 1332.5~keV & $1371.11\pm8.08$~keV & 78.95~keV & 33.53 \\
-\MnSrc & 834.8~keV & $846.57\pm8.08$~keV & 64.16~keV & 27.25 \\
-\BaSrc & 356.0~keV & $331.00\pm8.08$~keV & 47.27~keV & 20.08 \\
-% \BaSrc & 30.85~keV & $28.36\pm8.08$~keV & 21.09~keV & 8.96 \\
-% \BaSrc & 81.0~keV & $63.84\pm8.08$~keV & 32.32~keV & 13.73 \\
-\BaSrc & 276~keV & \na & \na & \na \\
-\BaSrc & 302~keV & $253.99\pm8.08$~keV & 25.54~keV & 10.84 \\
+% \CsSrc & 661.657~keV & $663.53\pm8.08$~keV & 64.08~keV & 27.21 \\
+% \NaSrc & 1274.5~keV & $1316.32\pm8.08$~keV & 90.99~keV & 38.64 \\
+% \CoSrc & 1173.2~keV & $1197.53\pm8.08$~keV & 75.40~keV & 32.02 \\
+% \CoSrc & 1332.5~keV & $1371.11\pm8.08$~keV & 78.95~keV & 33.53 \\
+% \MnSrc & 834.8~keV & $846.57\pm8.08$~keV & 64.16~keV & 27.25 \\
+% \BaSrc & 356.0~keV & $331.00\pm8.08$~keV & 47.27~keV & 20.08 \\
+% % \BaSrc & 30.85~keV & $28.36\pm8.08$~keV & 21.09~keV & 8.96 \\
+% % \BaSrc & 81.0~keV & $63.84\pm8.08$~keV & 32.32~keV & 13.73 \\
+% \BaSrc & 276~keV & \na & \na & \na \\
+% \BaSrc & 302~keV & $253.99\pm8.08$~keV & 25.54~keV & 10.84 \\
+\CsSrc & 661.657~keV & $662.28\pm7.69$~keV & 60.95~keV & 25.88 \\
+\NaSrc & 1274.5~keV & $1283.14\pm7.69$~keV & 86.54~keV & 36.75 \\
+\CoSrc & 1173.2~keV & $1170.16\pm7.69$~keV & 71.71~keV & 30.45 \\
+\CoSrc & 1332.5~keV & $1335.25\pm7.69$~keV & 75.09~keV & 31.89 \\
+\MnSrc & 834.8~keV & $836.37\pm7.69$~keV & 61.02~keV & 25.91 \\
+\BaSrc & 356.0~keV & $346.02\pm7.69$~keV & 44.96~keV & 19.09 \\
+\BaSrc & 276~keV & $272.77\pm7.69$~keV & 20.06~keV & 8.52 \\
+\BaSrc & 302~keV & $272.77\pm7.69$~keV & 30.74~keV & 13.06 \\
 \BaSrc & 382~keV & \na & \na & \na \\
-Unknown & 661~keV & $655.53\pm8.08$~keV & 62.22~keV & 26.42 \\
+% Unknown & 661~keV & $655.53\pm8.08$~keV & 62.22~keV & 26.42 \\
+Unknown & \na & $654.67\pm7.69$~keV & 13.53~keV & 5.75 \\
         
     \end{tabular}
 \end{table}
 \FloatBarrier
 \subsection{Experiment 2: Attenuated Spectra}
-We measured the intensity of the 1332.5~keV peak in spectra taken of the \CoSrc source attenuated through different thicknesses of iron, aluminum, and lead.
+We measured the intensity of the 1332.5~keV peak in spectra taken of the \CoSrc source attenuated through different thicknesses of iron, aluminum, and lead, as well as for the bare source.
+Using these intensities after attenuation through different thicknesses of each material, we applied a weighted least squares regression\cite{noauthor_131_nodate} of the natural logarithm of peak intensity over attenuation distance to fit an exponential attenuation model to each material's observations.
 \figref{att_Al} shows the observed gamma attenuation in aluminum, \figref{att_Fe} in iron, and \figref{att_Pb} in lead.\\
 
 \defplot{att_Al}{Intensity of the 1332.5~keV peak in spectra of the \CoSrc source after attenuation through different thicknesses of aluminum.}
@@ -120,6 +134,9 @@ We measured the intensity of the 1332.5~keV peak in spectra taken of the \CoSrc 
 \defplot{att_Pb}{Intensity of the 1332.5~keV peak in spectra of the \CoSrc source after attenuation through different thicknesses of lead.}
 
 \FloatBarrier
+Using the exponential attenuation models in Figs.~\ref{att_Al} through \ref{att_Pb}, we estimated the linear attenuation coefficients $\mu$ of 1332.5~keV gamma rays in each material.
+Using typical values of density $\rho$ for each material from the National Institute of Standards and Technology (NIST)\cite{noauthor_compositions_nodate}, we then estimated the mass attenuation coefficients $\mu\rho^{-1}$ of each material at this energy, and compared to mass attenuation coefficients interpolated from tabulated NIST data\cite{noauthor_nist_nodate}.
+These values may be found in Table~\ref{tab:atten}.
 
 \begin{table}
     \centering
@@ -127,17 +144,18 @@ We measured the intensity of the 1332.5~keV peak in spectra taken of the \CoSrc 
     \label{tab:atten}
     \begin{tabular}{c|cccc}
         Material & $\mu~(\mathrm{cm^{-1}})$ & NIST~$\rho~(\mathrm{g~cm^{-3}})$\cite{noauthor_compositions_nodate} & $\mu\rho^{-1}~(\mathrm{cm^{2}g^{-1}})$ & NIST~$\mu\rho^{-1}~(\mathrm{cm^{2}g^{-1}})$\cite{noauthor_nist_nodate} \\
-        Aluminum & 0.1546 & 2.599 & 0.0573 & 0.0533\\
-        Iron & 0.6089 & 7.874 & 0.0773 & 0.0520\\
-        Lead & 0.5892 & 11.35 & 0.0519 & 0.0566
+        Aluminum & 0.1498 & 2.599 & 0.0555 & 0.0533\\
+        Iron & 0.5814 & 7.874 & 0.0738 & 0.0520\\
+        Lead & 0.6055 & 11.35 & 0.0533 & 0.0566
     \end{tabular}
 \end{table}
 \FloatBarrier
 \section{Discussion}\label{sec:disc}
 
 \subsection{Experiment 2: Atttenuation}
-The observed linear attenuation coefficients between each material seem to be of similar magnitude, with the denser iron and lead having higher linear attenuation (0.609~cm$^{-1}$, 0.589~cm$^{-1}$) than aluminum (0.155~cm$^{-1}$).
-The intensity measured for a bare \CoSrc source ($1443\pm74$~counts) appears to closely match the 
+The observed linear attenuation coefficients between each material seem to be of similar magnitude, with the denser iron and lead having higher linear attenuation (0.581~cm$^{-1}$, 0.606~cm$^{-1}$) than aluminum (0.150~cm$^{-1}$).
+The intensity measured for a bare \CoSrc source ($1443\pm74$~counts) appears to match (roughly within uncertainty) the unattenuated intensity estimated with the regression intercept $I_0=exp(b)$ for all three materials (1453, 1518, and 1373 for aluminum, iron, and lead, respectively).
+While the estimated mass attenuation coefficients appear to roughly match NIST estimates for 
 \section{Conclusions}\label{sec:conc}
 
 % \bibliographystyle{sty/ieeetran}

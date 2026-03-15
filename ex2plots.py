@@ -1,7 +1,8 @@
 import numpy as np
 import matplotlib.pyplot as plt
 import pandas as pd
-import scipy.stats as stat
+# import scipy.stats as stat
+import statsmodels.api as sm
 
 al_x = np.array([25.4*i for i in range(5)])
 al_r = [
@@ -57,17 +58,23 @@ pb_C = [
 al_y = (
     np.array([al_C[i*2] for i in range(5)]),
     np.array([al_C[i*2]-al_C[i*2+1] for i in range(5)]),
-    np.array([al_C[i*2]+al_C[i*2+1] for i in range(5)])
+    np.array([al_C[i*2]+al_C[i*2+1] for i in range(5)]),
+    np.array([al_C[i*2+1]**2 for i in range(5)])
 )
 al_yl = [np.log(y) for y in al_y]
 
-res = stat.linregress(al_x, al_yl[0])
-I0 = np.exp(res.intercept)
-mu = -res.slope
+# res = stat.linregress(al_x, al_yl[0])
+al_xC = sm.add_constant(al_x)
+print(f"al_x: {al_x}")
+model = sm.WLS(np.log(al_y[0]), al_xC, weights=al_y[3])
+res = model.fit()
+coeffs = res.params
+I0 = np.exp(coeffs[0])
+mu = -coeffs[1]
 print(f"Fit: I₀={I0:.0f} counts, μ={mu:.5f}mm⁻¹")
 plt.scatter(al_x, al_y[0], label="Attenuated by aluminum")
 plt.vlines(al_x, al_y[1], al_y[2], label="Uncertainty")
-plt.plot(al_x, I0*np.exp(-mu*al_x), label=f"Fit: I₀={I0:.0f} counts, μ={mu:.5f}mm⁻¹", c="C1")
+plt.plot(al_x, I0*np.exp(-mu*al_x), label=f"WLS Fit: I₀={I0:.0f} counts, μ={mu:.5f}mm⁻¹", c="C1")
 plt.yscale("log")
 plt.xlabel("Distance in material (mm)")
 plt.ylabel("ROI Net Area (Counts)")
@@ -78,17 +85,22 @@ plt.show()
 fe_y = (
     np.array([fe_C[i*2] for i in range(5)]),
     np.array([fe_C[i*2]-fe_C[i*2+1] for i in range(5)]),
-    np.array([fe_C[i*2]+fe_C[i*2+1] for i in range(5)])
+    np.array([fe_C[i*2]+fe_C[i*2+1] for i in range(5)]),
+    np.array([fe_C[i*2+1]**2 for i in range(5)])
 )
 fe_yl = [np.log(y) for y in fe_y]
 
-res = stat.linregress(fe_x, fe_yl[0])
-I0 = np.exp(res.intercept)
-mu = -res.slope
+fe_xC = sm.add_constant(fe_x)
+print(f"fe_x: {fe_x}")
+model = sm.WLS(np.log(fe_y[0]), fe_xC, weights=fe_y[3])
+res = model.fit()
+coeffs = res.params
+I0 = np.exp(coeffs[0])
+mu = -coeffs[1]
 print(f"Fit: I₀={I0:.0f} counts, μ={mu:.5f}mm⁻¹")
 plt.scatter(fe_x, fe_y[0], label="Attenuated by iron")
 plt.vlines(fe_x, fe_y[1], fe_y[2], label="Uncertainty")
-plt.plot(fe_x, I0*np.exp(-mu*fe_x), label=f"Fit: I₀={I0:.0f} counts, μ={mu:.5f}mm⁻¹", c="C1")
+plt.plot(fe_x, I0*np.exp(-mu*fe_x), label=f"WLS Fit: I₀={I0:.0f} counts, μ={mu:.5f}mm⁻¹", c="C1")
 plt.yscale("log")
 plt.xlabel("Distance in material (mm)")
 plt.ylabel("ROI Net Area (Counts)")
@@ -100,26 +112,31 @@ plt.show()
 pb_y = (
     np.array([pb_C[i*2] for i in range(5)]),
     np.array([pb_C[i*2]-pb_C[i*2+1] for i in range(5)]),
-    np.array([pb_C[i*2]+pb_C[i*2+1] for i in range(5)])
+    np.array([pb_C[i*2]+pb_C[i*2+1] for i in range(5)]),
+    np.array([pb_C[i*2+1]**2 for i in range(5)])
 )
 pb_yl = [np.log(y) for y in pb_y]
 
-res = stat.linregress(pb_x, pb_yl[0])
-I0 = np.exp(res.intercept)
-mu = -res.slope
+pb_xC = sm.add_constant(pb_x)
+print(f"pb_x: {pb_x}")
+model = sm.WLS(np.log(pb_y[0]), pb_xC, weights=pb_y[3])
+res = model.fit()
+coeffs = res.params
+I0 = np.exp(coeffs[0])
+mu = -coeffs[1]
 print(f"Fit: I₀={I0:.0f} counts, μ={mu:.5f}mm⁻¹")
 plt.scatter(pb_x, pb_y[0], label="Attenuated by lead")
 plt.vlines(pb_x, pb_y[1], pb_y[2], label="Uncertainty")
-plt.plot(pb_x, I0*np.exp(-mu*pb_x), label=f"Fit: I₀={I0:.0f} counts, μ={mu:.5f}mm⁻¹", c="C1")
+plt.plot(pb_x, I0*np.exp(-mu*pb_x), label=f"WLS Fit: I₀={I0:.0f} counts, μ={mu:.5f}mm⁻¹", c="C1")
 plt.yscale("log")
 plt.xlabel("Distance in material (mm)")
 plt.ylabel("ROI Net Area (Counts)")
 plt.legend()
 plt.show()
 
-al_mu = 0.1546 # inv cm
-fe_mu = 0.6089 # 
-pb_mu = 0.5892
+al_mu = 0.1498 # inv cm
+fe_mu = 0.5814 # 
+pb_mu = 0.6055
 
 al_rho = 2.699 # g / cm3
 fe_rho = 7.874 # g / cm3
