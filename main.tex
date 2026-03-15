@@ -63,7 +63,23 @@
 \section{Introduction and Background}
 
 \subsection{Gamma Spectroscopy}
-Since a given gamma decay mode for an isotope consistently produces gamma radiation of a certain energy, 
+Since each isotope's gamma decay modes consistently produce gamma radiation of certain energies, the combined energy responses of a detector in response to a given isotope can be used as a ``signature'' for that isotope.
+This signature spectrum reflects the various, photoelectric, Compton scattering, and pair-producing gamma interactions in the detector.
+The specific combinations depend on each emission energy and the atomic mass of the detector material, as highlighted in \figref{gamma_modes}.\\
+
+\defplot{gamma_modes}{The relative importance of the three primary modes of gamma interaction: the photoelectric effect dominates for lower energies and high-z materials, pair production at higher energies and high-z materials, and the Compton effect in any combination, but especially intermediate energies and lower-z materials. Figure sourced from lab manual.\cite{npre_lab_6_manual_2025}}
+
+In the photoelectric effect, dominant in high-z materials for lower energy gamma rays, the photon overcomes the binding energy of the electron and imparts its remaining energy into the newly freed particle as kinetic energy.
+Since electron binding energy is typically negligible compared to that of the gamma ray, this results in a detector peak at approximately the original energy of the impinging gamma ray.\\
+
+In the Compton effect, the gamma ray elastically scatters off of the dislodged electron, imparting from a range of energies depending on angle, which can be found using relativistic kinematics.
+This energies range from a minimum of zero to the Compton edge, at the maximum energy such a Compton electron can have\cite{npre_lab_6_manual_2025}:
+\begin{equation}\label{eq:comp-edge}
+    E_{Compton, max} = E - \frac{E}{1+\frac{2E}{m_ec^2}}
+\end{equation}
+where 
+\subsubsection{Resolution}
+
 \subsubsection{Decay Correction}
 Often, measurements must be taken some time after the moment of interest, such as measuring activities of radiopharmaceuticals in an animal from an autopsy.
 For best practice, a count rate measurement should be corrected for the decay of that isotope in the time elapsed before measurement, to estimate the activity at the original time of interest.\\
