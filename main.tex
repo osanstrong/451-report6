@@ -26,15 +26,22 @@
         \centering
         \includegraphics[width=#3\linewidth]{fig/#1.png}
         \caption{#2}
-        \newcommand{\tmplabel}{fig:#1}
+        \newcommand{\tmplabel}{#1}
         \label{\tmplabel}
     \end{figure}
 }
 \newcommand{\defplot}[2]{\defplotW{#1}{#2}{0.75}}
 
 % Common Macros
+\newcommand{\na}{\xspace$N/A$\xspace}
+\newcommand{\sref}[1]{$^{\ref{#1}}$}
 \newcommand{\micCi}{\xspace$\mathrm{\mu Ci}$\xspace}
+
 \newcommand{\CsSrc}{\xspace$\mathrm{^{137}Cs}$\xspace}
+\newcommand{\NaSrc}{\xspace$\mathrm{^{22}Na}$\xspace}
+\newcommand{\MnSrc}{\xspace$\mathrm{^{54}Mn}$\xspace}
+\newcommand{\CoSrc}{\xspace$\mathrm{^{60}Co}$\xspace}
+\newcommand{\BaSrc}{\xspace$\mathrm{^{133}Ba}$\xspace}
 
 \usepackage{placeins} % FloatBarrier
 \usepackage{amsmath} % align
@@ -55,12 +62,82 @@
 
 \section{Introduction and Background}
 
+\subsection{Decay Correction}
+For best practice, a count rate measurement should be corrected for the decay 
 \section{Experimental Procedure}\label{sec:methods}
 \section{Experimental Results}\label{sec:results}
+In this section, we detail the results of both experiments.
+\subsection{Experiment 1: Collection of Spectra}
+\FloatBarrier
 
 % Calibration coeff: 7.258585555427746+-0.1480902921667787 keV/bin
+% Actually 8.081042927973467+-0.4010545838324704 keV/bin
 
+Using the highest full-energy photopeak identifiable on each known spectrum, we found a mean calibration coefficient of 8.081 keV per bin, with standard deviation 0.401 keV per bin.\footnote{This is excluding a blank region of exactly 10 bins observed at the start of every spectrum.}\\
+
+Using this calibration coefficient, we observed several predicted features in each spectrum.
+\figref{spec_22Na} compares the observed spectrum of the \NaSrc sample to its expected features, \figref{spec_54Mn} for \MnSrc, \figref{spec_60Co} for \CoSrc, \figref{spec_133Ba} for \BaSrc, and \figref{spec_137Cs} for \CsSrc.\\
+
+\defplot{spec_22Na}{The gamma spectrum observed of the known \NaSrc source, with predicted features compared to where they may approximately be observed in the spectrum.}
+\defplot{spec_54Mn}{The gamma spectrum observed of the known \MnSrc source, with predicted features compared to where they may approximately be observed in the spectrum.}
+\defplotW{spec_60Co}{The gamma spectrum observed of the known \CoSrc source, with predicted features compared to where they may approximately be observed in the spectrum.}{0.8}
+\defplot{spec_133Ba}{The gamma spectrum observed of the known \BaSrc source, with predicted features compared to where they may approximately be observed in the spectrum.}
+\defplot{spec_137Cs}{The gamma spectrum observed of the known \CsSrc source, with predicted features compared to where they may approximately be observed in the spectrum.}
+\defplot{spec_unknown}{The gamma spectrum observed of the unknown source, with a noted photopeak and predicted secondary features from that photopeak.}
+
+\FloatBarrier
+The properties of peaks corresponding to expected photopeaks for each isotope are compared in Table~\ref{tab:peaks}.
+
+
+\begin{table}
+    \centering
+    \caption{Expected $E$, and observed centroid, FWHM, and $\sigma$, for expected peaks. For peaks which could not be successfully resolved in experiment, ``\na'' is listed for impacted values.}
+    \label{tab:peaks}
+    \begin{tabular}{cc|ccc}
+Isotope & $E$~keV & Centroid (keV) & FWHM (keV) & $\sigma$~(keV) \\
+\CsSrc & 661.657~keV & $663.53\pm8.08$~keV & 64.08~keV & 27.21 \\
+\NaSrc & 1274.5~keV & $1316.32\pm8.08$~keV & 90.99~keV & 38.64 \\
+\CoSrc & 1173.2~keV & $1197.53\pm8.08$~keV & 75.40~keV & 32.02 \\
+\CoSrc & 1332.5~keV & $1371.11\pm8.08$~keV & 78.95~keV & 33.53 \\
+\MnSrc & 834.8~keV & $846.57\pm8.08$~keV & 64.16~keV & 27.25 \\
+\BaSrc & 356.0~keV & $331.00\pm8.08$~keV & 47.27~keV & 20.08 \\
+% \BaSrc & 30.85~keV & $28.36\pm8.08$~keV & 21.09~keV & 8.96 \\
+% \BaSrc & 81.0~keV & $63.84\pm8.08$~keV & 32.32~keV & 13.73 \\
+\BaSrc & 276~keV & \na & \na & \na \\
+\BaSrc & 302~keV & $253.99\pm8.08$~keV & 25.54~keV & 10.84 \\
+\BaSrc & 382~keV & \na & \na & \na \\
+Unknown & 661~keV & $655.53\pm8.08$~keV & 62.22~keV & 26.42 \\
+        
+    \end{tabular}
+\end{table}
+\FloatBarrier
+\subsection{Experiment 2: Attenuated Spectra}
+We measured the intensity of the 1332.5~keV peak in spectra taken of the \CoSrc source attenuated through different thicknesses of iron, aluminum, and lead.
+\figref{att_Al} shows the observed gamma attenuation in aluminum, \figref{att_Fe} in iron, and \figref{att_Pb} in lead.\\
+
+\defplot{att_Al}{Intensity of the 1332.5~keV peak in spectra of the \CoSrc source after attenuation through different thicknesses of aluminum.}
+\defplot{att_Fe}{Intensity of the 1332.5~keV peak in spectra of the \CoSrc source after attenuation through different thicknesses of iron.}
+\defplot{att_Pb}{Intensity of the 1332.5~keV peak in spectra of the \CoSrc source after attenuation through different thicknesses of lead.}
+
+\FloatBarrier
+
+\begin{table}
+    \centering
+    \caption{The measured attenuation coefficients (linear $\mu$, and mass $\mu\rho^{-1}$) of 1332.5~keV gamma rays in aluminum, iron, and lead, compared to NIST values\cite{noauthor_nist_nodate} (interpolating between data at 1250~keV and 1500~keV).}
+    \label{tab:atten}
+    \begin{tabular}{c|cccc}
+        Material & $\mu~(\mathrm{cm^{-1}})$ & NIST~$\rho~(\mathrm{g~cm^{-3}})$\cite{noauthor_compositions_nodate} & $\mu\rho^{-1}~(\mathrm{cm^{2}g^{-1}})$ & NIST~$\mu\rho^{-1}~(\mathrm{cm^{2}g^{-1}})$\cite{noauthor_nist_nodate} \\
+        Aluminum & 0.1546 & 2.599 & 0.0573 & 0.0533\\
+        Iron & 0.6089 & 7.874 & 0.0773 & 0.0520\\
+        Lead & 0.5892 & 11.35 & 0.0519 & 0.0566
+    \end{tabular}
+\end{table}
+\FloatBarrier
 \section{Discussion}\label{sec:disc}
+
+\subsection{Experiment 2: Atttenuation}
+The observed linear attenuation coefficients between each material seem to be of similar magnitude, with the denser iron and lead having higher linear attenuation (0.609~cm$^{-1}$, 0.589~cm$^{-1}$) than aluminum (0.155~cm$^{-1}$).
+The intensity measured for a bare \CoSrc source ($1443\pm74$~counts) appears to closely match the 
 \section{Conclusions}\label{sec:conc}
 
 % \bibliographystyle{sty/ieeetran}
@@ -71,8 +148,6 @@
 \FloatBarrier\section{Equipment Details}\label{app:equip}
 In order to better replicate experiments and identify issues, the details of each equipment piece are recorded in Table~\ref{tab:equip}.
 
-\newcommand{\na}{$N/A$}
-\newcommand{\sref}[1]{$^{\ref{#1}}$}
 \FloatBarrier
 Further details of equipment are listed in Table~\ref{tab:equip}.
 Where a detail could not be identified for a given device, it is replaced with ``\na''.
@@ -88,11 +163,11 @@ Where a detail could not be identified for a given device, it is replaced with `
         % Geiger-Muller Detector & \na & \na & \na & \na \\
         % GM Pulse Inverter & Spectrum Techniques\sref{addr:spect} & 2017 GPI & \na & \na \\
         Multichannel Analyzer & Ortec\sref{addr:ortec} & EasyMCA & Inventory \# & P10F79090 \\
-        Alpha Spectrometer & Ortec\sref{addr:ortec} & Model 7401, Si surface barrier detector & Property \# & NE 759377\\
-        Alpha Source & Unknown & 0.1 \micCi \AmSrc & \na & \na\\
-        Vacuum Pump & Unknown & \na & \na & \na \\
-        Mylar Sheets & Unknown & $5\times3.6$~microns thick & \na & \na \\
-        Aluminum Sheets & Unkown & $5\times18$~microns thick & \na & \na \\
+        % Alpha Spectrometer & Ortec\sref{addr:ortec} & Model 7401, Si surface barrier detector & Property \# & NE 759377\\
+        All Sources & Spectrum\sref{addr} & 1.0~\micCi Edu. Source & Year & 2017 \\
+        % Vacuum Pump & Unknown & \na & \na & \na \\
+        % Mylar Sheets & Unknown & $5\times3.6$~microns thick & \na & \na \\
+        % Aluminum Sheets & Unkown & $5\times18$~microns thick & \na & \na \\
         % Weak Source 1 & Spectrum Techniques\sref{addr:spect} & 1.0\micCi ~$^{137}$Cs Beta Source & Date & Sep. 2017 \\
         % Weak Source 2 & Spectrum Techniques\sref{addr:spect} & 1.0\micCi ~$^{137}$Cs Beta Source & Date & Sep. 2017 \\
         % Strong Source & Eckert and Ziegler\sref{addr:eck-zieg} & 30\micCi~$^{137}Cs$ Beta Source & Date & Sep. 2017 \\
@@ -113,11 +188,6 @@ Where a detail could not be identified for a given device, it is replaced with `
         Atlanta, GA;
         Phone: 770.432.2744;
         \url{https://ir.mirion.com/}
-        % \item\label{addr:spect}
-        % Spectrum Techniques:
-        % 106 Union Valley Rd, Oak Ridge, TN 37830;
-        % Phone: 865.482.9937;
-        % \url{https://www.spectrumtechniques.com/}
         % \item\label{addr:eck-zieg}
         % Eckert \& Ziegler Isotope Products:
         % 24937 Avenue Tibbitts, Valencia, CA 91355;
@@ -130,7 +200,12 @@ Where a detail could not be identified for a given device, it is replaced with `
         United States;
         Phone: +1.865.482.4411;
         Fax: +1.865.483.0396;
-        \url{https://www.ortec-online.com};
+        \url{https://www.ortec-online.com}
+        \item\label{addr:spect}
+        Spectrum Techniques:
+        106 Union Valley Rd, Oak Ridge, TN 37830;
+        Phone: 865.482.9937;
+        \url{https://www.spectrumtechniques.com/}
         \item\label{addr:caen}
         Caen Sp.A.:
         Via della Vetraia, 11, 55049 Viareggio LU - Italy;
