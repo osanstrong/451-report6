@@ -389,10 +389,37 @@ for iso in iso_E:
         else:
             print(f"{iso_tex[iso]} & {Ei}~keV & \\na & \\na & \\na \\\\")
 # plt.scatter(El2, Ilist, label="Observed Photopeaks")
-# plt.xlabel("Expected Energy (keV)")
-# plt.ylabel("Intensity (Counts per second, decay corrected to 2017)")
-# plt.legend()
-# plt.show()
+for iso in iso_E:
+    E = iso_E[iso]
+    I = iso_fwhm[iso]
+    cent = iso_cent[iso]
+    
+    if type(E) is not list:
+        E = [E]
+        I = [iso_I[iso]]
+        cent = [iso_cent[iso]]
+    I_corr = []
+    cent_corr = []
+    # for Ei in E: 
+    for i in range(len(E)):
+        Ei = E[i]
+        ci = (cent[i] - SKIP_SPEC) * mcal + bcal
+        Ii = I[i] # Don't multiply by bin width bc it's a histogram not direct function of energy
+        if Ei == 511:
+            continue # Not a photopeak
+        if not iso=="Unknown":
+            lamb_y = np.log(2) / iso_hly[iso]
+            dec_corr = np.exp( time_y * lamb_y)
+            # print(f"Corrected by {dec_corr}")
+            Ii *= dec_corr
+            I_corr.append(Ii)
+            cent_corr.append(ci)
+    if not len(I_corr) == 0: plt.scatter(cent_corr, I_corr, label=f"{iso}")
+plt.xlabel("Expected Energy (keV)")
+plt.ylabel("Intensity (Counts per second, decay corrected to 2017)")
+plt.yscale("log")
+plt.legend()
+plt.show()
 
 # Elist = np.array(Elist)
 # Rlist = np.array(Rlist)

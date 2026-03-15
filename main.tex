@@ -62,8 +62,27 @@
 
 \section{Introduction and Background}
 
-\subsection{Decay Correction}
-For best practice, a count rate measurement should be corrected for the decay 
+\subsection{Gamma Spectroscopy}
+Since a given gamma decay mode for an isotope consistently produces gamma radiation of a certain energy, 
+\subsubsection{Decay Correction}
+Often, measurements must be taken some time after the moment of interest, such as measuring activities of radiopharmaceuticals in an animal from an autopsy.
+For best practice, a count rate measurement should be corrected for the decay of that isotope in the time elapsed before measurement, to estimate the activity at the original time of interest.\\
+
+This corrected activity $A_0$ can easily be found from the measured activity $A(t)$ using exponential decay law\cite{tsoulfanidis_measurement_2015}:
+\begin{equation}
+    A(t)=A_0e^{-\lambda t}
+\end{equation}
+\begin{equation}\label{eq:dec_cor}
+    A_0=A(t)e^{\lambda t}
+\end{equation}
+where $t$ is the elapsed time, and $\lambda$ the known decay constant of the isotope.
+Since decay properties are usually recorded as half life $t_{\frac{1}{2}}$, this must first be converted to an activity coefficient\cite{tsoulfanidis_measurement_2015}:
+\begin{equation}
+    \lambda = \frac{ln(2)}{t_{\frac{1}{2}}}
+\end{equation}
+
+\subsection{Gamma Attenuation}
+
 \section{Experimental Procedure}\label{sec:methods}
 \section{Experimental Results}\label{sec:results}
 In this section, we detail the results of both experiments.
@@ -123,6 +142,18 @@ Unknown & \na & $654.67\pm7.69$~keV & 13.53~keV & 5.75 \\
         
     \end{tabular}
 \end{table}
+
+\FloatBarrier
+
+Using tabulated half lives of each isotope\cite{noauthor_livechart_nodate}, we estimated the decay corrected count rates (assuming constant detector efficiency and layout) at each emission level, and plot these compared to peak energy in \figref{I_v_E}.\\
+
+\defplot{I_v_E}{The integrated intensity of observed photopeaks, decay corrected to original activity in 2017, compared to the respective energy of each peak.}
+
+\FloatBarrier
+Using Eq.~\ref{}
+\defplot{r_V_lnE}{The normalized resolution $R$ of each peak, compared to the logarithm of energy $ln(E)$.}
+
+
 \FloatBarrier
 \subsection{Experiment 2: Attenuated Spectra}
 We measured the intensity of the 1332.5~keV peak in spectra taken of the \CoSrc source attenuated through different thicknesses of iron, aluminum, and lead, as well as for the bare source.
@@ -153,9 +184,12 @@ These values may be found in Table~\ref{tab:atten}.
 \section{Discussion}\label{sec:disc}
 
 \subsection{Experiment 2: Atttenuation}
+For all three materials, we observe a convincing linear relationship between the distance of attenuation and the natural logarithm of peak intensity, validating the model of exponential attenuation.
 The observed linear attenuation coefficients between each material seem to be of similar magnitude, with the denser iron and lead having higher linear attenuation (0.581~cm$^{-1}$, 0.606~cm$^{-1}$) than aluminum (0.150~cm$^{-1}$).
-The intensity measured for a bare \CoSrc source ($1443\pm74$~counts) appears to match (roughly within uncertainty) the unattenuated intensity estimated with the regression intercept $I_0=exp(b)$ for all three materials (1453, 1518, and 1373 for aluminum, iron, and lead, respectively).
-While the estimated mass attenuation coefficients appear to roughly match NIST estimates for 
+The intensity measured for a bare \CoSrc source ($1443\pm74$~counts) appears to match (roughly within uncertainty) the unattenuated intensity estimated with the regression intercept $I_0=exp(b)$ for all three materials (1453, 1518, and 1373 for aluminum, iron, and lead, respectively).\\
+
+While the estimated mass attenuation coefficients appear to roughly match NIST estimates for aluminum (0.0555 vs 0.0533~cm$\mathrm{^{2}g^{-1}}$) and lead (0.0533 vs 0.0566~cm$\mathrm{^{2}g^{-1}}$), the estimated mass attenuation for iron was substantially higher than NIST (0.0738 vs 0.0520~cm$\mathrm{^{2}g^{-1}}$).
+Aside from general uncertainty in intensity measurements and imperfect experimental arrangement, a conceivable source of disagreement could be if the iron used was of a higher than typical density, resulting in an overestimate of attenuation per unit mass.
 \section{Conclusions}\label{sec:conc}
 
 % \bibliographystyle{sty/ieeetran}
