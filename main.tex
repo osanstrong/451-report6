@@ -57,11 +57,17 @@
 \pagebreak
 \pagenumbering{arabic}
 \begin{abstract}
-
+    Gamma radiation, having high, energy dependent penetration in materials, is crucial to understand for radiation safetry, and engineering with radiation sources in general.
+    In this laboratory, we use a NaI(Tl) inorganic scintillator to record spectra of several sources and attenuated through several materials, to characterize features in known gamma spectra and use them to calibrate a detector, to identify unknown radiation sources, qualify the resolution of the detector, and measure linear attenuation through different materials.
+    We measured gamma spectra using the inorganic scintillator of background radiation, \NaSrc, \MnSrc, \CoSrc, \BaSrc, \CsSrc sources, and an unknown source to calibrate the detector, characterize detector energy-dependent resolution, and identify isotopes in the unknown source and background.
+    We measured the gamma spectra of the \CoSrc as attenuated by air and varying thicknesses of aluminum, iron, and lead to estimate attenuation coefficients through these materials.
+    We found a calibration curve between channel number $n_c$ and energy $E$ of $E\approx 7.686\mathrm{\frac{keV}{bin}} - 45.651~\mathrm{keV}$, a relationship between energy and normalized spectrum resolution with log-linear slope -0.528, close to the -0.5 expected using Poisson statistics, and identified \CsSrc in the unknown sample and both $^{40}$K and the $^{222}$Rn decay product $^{214}$Bi in background radiation.
+    We calculated linear attenuation coefficients for 1332.5~keV gamma rays of $0.1498~\mathrm{cm^{-1}}$ in aluminum, $0.5814~\mathrm{cm^{-1}}$ in iron, and $0.6055~\mathrm{cm^{-1}}$ in lead, yielding mass attenuation coefficients of $0.0555~\mathrm{cm^2g^{-1}}$, $0.0738~\mathrm{cm^2g^{-1}}$, and $0.0566~\mathrm{cm^2g^{-1}}$, respectively, compared to NIST values of $0.0533~\mathrm{cm^2g^{-1}}$, $0.0520~\mathrm{cm^2g^{-1}}$, and $0.0566~\mathrm{cm^2g^{-1}}$ for this energy.
+    The results demonstrate the power of gamma spectroscopy to identify unknown radioisotopes from a gamma spectrum, highlight the nuance of calibrating gamma spectrometers and correcting for predicted isotope decay, validate the inverse square relationship between energy and normalized resolution predicted for inorganic scintillators, and illustrate the different attenuation of gamma rays in the tested metals, and may be of use to those either seeking to use gamma spectroscopy to identify radioisotopes, or seeking to compare different materials to shield against gamma radiation.
 \end{abstract}
 
 \section{Introduction and Background}
-Gamma radiation, composed of high energy photons, is a common source of radiation from all manner of radioactive sources, and is important to understand for radiation engineering in general, and especially radiation safety, given its ability to penetrate through materials which might normally protect well from other forms of radiation like alpha and beta particles.\\
+Gamma radiation, composed of high energy photons, is a common source of radiation from all manner of radioactive sources, and is important to understand for radiation engineering in general, and especially radiation safety, given its ability to penetrate through materials which might normally protect well from other forms of radiation like alpha and beta particles.\cite{tsoulfanidis_measurement_2015}\\
 
 The interaction of gamma rays with matter is highly dependent upon the energy of gamma rays, which can be characterized using an energy-dependent detector like a scintillator.
 In this laboratory, we use a NaI(Tl) inorganic scintillation detector, alongside a computer-based multichannel analyzer to examine the gamma spectra for several sources, with the aim of calibrating the detector response to different energies, identifying unknown gamma-emitting isotopes, generally characterizing photon-matter interactions, and qualifying the energy resolution of the detector.
@@ -105,6 +111,11 @@ and likewise a ``double-escape'' peak may be found as a result of events where b
     E_{double~escape} = E - 2m_ec^2
 \end{equation}
 In addition to these gamma decay interactions, other radiation modes like positron decay (depositing a single annihilation peak of 511~keV\cite{noauthor_sodium_nodate}) can contribute to rich decay spectra for many isotopes, allowing the identification of radionuclides in a sample from its gamma spectrum and the spectrum features expected from known radioisotopes.
+Should this annihilation event coincide with a gamma emission event, a sum peak may also be observed:
+\begin{equation}
+    \label{eq:sum}
+    E_{sum} = E + m_ec^2
+\end{equation}
 \subsubsection{Calibration}
 A multichannel analyzer interprets events from a variable enrgy detector like a spectroscope and sorts them into different ranges of energy, or ``bins''. The exact relation between bin number and energy can vary from setup to setup, and must be calibrated using known radioisotope sources with clearly identifiable spectrum features.
 In this laboratory, a linear relation between event energy and channel number will be assumed, and several known features of various radioisotope spectra used to estimate this linear relationship using a least squares linear regression.
@@ -330,7 +341,7 @@ Notably, the decay-corrected intensity of the \MnSrc photopeak is estimated to h
 We observe a logarithmically linear relationship in \figref{r_v_lnE} between peak energy $E$ and normalized peak resolution $R$ with slope -0.528, very similar to the expected slope of -0.5 from Eq.~\ref{eq:res-log}.
 This reinforces the validity of the Poisson statistical model of resolution expected for inorganic scintillators.\\
 
-In the spectrum of \NaSrc in \figref{spec_Na}, we observe a peak centered near 511~keV.
+In the spectrum of \NaSrc in \figref{spec_22Na}, we observe a peak centered near 511~keV.
 This is likely caused by positron ($\beta+$) decay of \NaSrc, with positrons annihilating on the surface of the detector and releasing two 511~keV gamma rays, one of which travels into the detector\cite{noauthor_sodium_nodate}.\\
 
 The unknown source, with spectrum visible in \figref{spec_unknown} is likely \CsSrc, featuring a gamma peak of  $654.67\pm7.69$~keV to the expected 661.66~keV of \CsSrc, and having generally similar form (backscatter, Compton range and plateau) to the \CsSrc spectrum in \figref{spec_137Cs}.\\
@@ -347,6 +358,20 @@ The intensity measured for a bare \CoSrc source ($1443\pm74$~counts) appears to 
 While the estimated mass attenuation coefficients appear to roughly match NIST estimates for aluminum (0.0555 vs 0.0533~cm$\mathrm{^{2}g^{-1}}$) and lead (0.0533 vs 0.0566~cm$\mathrm{^{2}g^{-1}}$), the estimated mass attenuation for iron was substantially higher than NIST (0.0738 vs 0.0520~cm$\mathrm{^{2}g^{-1}}$).
 Aside from general uncertainty in intensity measurements and imperfect experimental arrangement, a conceivable source of disagreement could be if the iron used was of a higher than typical density, resulting in an overestimate of attenuation per unit mass.
 \section{Conclusions}\label{sec:conc}
+
+The objectives of this laboratory were largely met.\\
+
+A linear spectrum calibration was estimated of $E\approx 7.686\mathrm{\frac{keV}{bin}} - 45.651~\mathrm{keV}$, which holds well for most identified peaks, except for those very close to 0~keV.\\
+
+Several photopeaks and other spectrum features including Compton edges, single and double escape peaks, and annihilation peaks were observed in the source spectra.\\
+
+The unknown radiation source was matched to \CsSrc, featuring a gamma peak at $654.67\pm7.69$~keV and similar Compton scattering features to the spectrum measured for a known \CsSrc.
+Background peaks of $649.37\pm7.69$~keV and $1475.82\pm7.69$~keV were identified, suggesting background presence of the $^{222}$Ra decay product $^{214}$Bi and the isotope $^{40}$K.\\
+
+The resolution of the detector was found to closely match expected dependency to energy, with a log-linear regression having slope -0.528 to the predicted -0.5 using Poisson statistics.\\
+
+Linear attenuation coefficients for 1332.5~keV were measured, of $0.1498~\mathrm{cm^{-1}}$ in aluminum, $0.5814~\mathrm{cm^{-1}}$ in iron, and $0.6055~\mathrm{cm^{-1}}$ in lead, yielding mass attenuation coefficients of $0.0555~\mathrm{cm^2g^{-1}}$, $0.0738~\mathrm{cm^2g^{-1}}$, and $0.0566~\mathrm{cm^2g^{-1}}$, respectively, compared to NIST values of $0.0533~\mathrm{cm^2g^{-1}}$, $0.0520~\mathrm{cm^2g^{-1}}$, and $0.0566~\mathrm{cm^2g^{-1}}$.
+While total mass attenuation coefficients in aluminum and lead approximately matched NIST values, that for iron was higher than NIST values, suggesting either mischaracterization of the material or geometric imperfection of the experimental setup.
 
 % \bibliographystyle{sty/ieeetran}
 \pagebreak\printbibliography
@@ -367,11 +392,12 @@ Where a detail could not be identified for a given device, it is replaced with `
     \scriptsize
     \begin{tabular}{c|cccc}
         Item & Manufacturer & Model & ID Type & ID Number\\\hline
-        Module rack & Canberra (now Mirion)\sref{addr:mirion}& Model 2000 & Inventory \# & NE759377 \\
+        % Module rack & Canberra (now Mirion)\sref{addr:mirion}& Model 2000 & Inventory \# & NE759377 \\
         % Geiger-Muller Detector & \na & \na & \na & \na \\
         % GM Pulse Inverter & Spectrum Techniques\sref{addr:spect} & 2017 GPI & \na & \na \\
-        Multichannel Analyzer & Ortec\sref{addr:ortec} & EasyMCA & Inventory \# & P10F79090 \\
+        % Multichannel Analyzer & Ortec\sref{addr:ortec} & EasyMCA & Inventory \# & P10F79090 \\
         % Alpha Spectrometer & Ortec\sref{addr:ortec} & Model 7401, Si surface barrier detector & Property \# & NE 759377\\
+        Inorganic Detector & Mirion\sref{addr:mirion} & Model 802 NaI(Tl) Scintillator & Illinois Property \# & NE 876034 \\
         All Sources & Spectrum\sref{addr:spect} & 1.0~\micCi Edu. Source & Year & 2017 \\
         % Vacuum Pump & Unknown & \na & \na & \na \\
         % Mylar Sheets & Unknown & $5\times3.6$~microns thick & \na & \na \\
@@ -380,7 +406,8 @@ Where a detail could not be identified for a given device, it is replaced with `
         % Weak Source 2 & Spectrum Techniques\sref{addr:spect} & 1.0\micCi ~$^{137}$Cs Beta Source & Date & Sep. 2017 \\
         % Strong Source & Eckert and Ziegler\sref{addr:eck-zieg} & 30\micCi~$^{137}Cs$ Beta Source & Date & Sep. 2017 \\
         % \InMeta~Source & \na & Irradiated Indium Foil & Date & Feb. 2026 \\
-        High Voltage Power Supply & Caen\sref{addr:caen} & N1470AL & Inventory \# & P10G96054 \\
+        All-in-One PMT & Ortec\sref{addr:ortec} & digiBASE All-in-One 14-Pin & Illinois Property \# & NE ---349 \\
+        % High Voltage Power Supply & Caen\sref{addr:caen} & N1470AL & Inventory \# & P10G96054 \\
         % Pulser & Ortec\sref{addr:ortec} & Model 480 & \na & \na \\
         % Oscilloscope & Keysight\sref{addr:keys} & Infiniivision DSO-X 2002A & Inventory \# & P10R03513 \\
         % Counter & Ortec\sref{addr:ortec} & Model 871 & Serial \# & 1024 \\
@@ -401,6 +428,11 @@ Where a detail could not be identified for a given device, it is replaced with `
         % 24937 Avenue Tibbitts, Valencia, CA 91355;
         % Phone: +1 866 476-9767;
         % \url{https://isotopeproducts.com/}
+        \item\label{addr:spect}
+        Spectrum Techniques:
+        106 Union Valley Rd, Oak Ridge, TN 37830;
+        Phone: 865.482.9937;
+        \url{https://www.spectrumtechniques.com/}
         \item\label{addr:ortec}
         Advanced Measurement Technology:
         801 South Illinois Avenue,
@@ -408,23 +440,18 @@ Where a detail could not be identified for a given device, it is replaced with `
         United States;
         Phone: +1.865.482.4411;
         Fax: +1.865.483.0396;
+        Email: ortec.info@ametek.com
         \url{https://www.ortec-online.com}
-        \item\label{addr:spect}
-        Spectrum Techniques:
-        106 Union Valley Rd, Oak Ridge, TN 37830;
-        Phone: 865.482.9937;
-        \url{https://www.spectrumtechniques.com/}
-        \item\label{addr:caen}
-        Caen Sp.A.:
-        Via della Vetraia, 11, 55049 Viareggio LU - Italy;
-        Phone: +39 0584 388398;
-        \url{https://www.caen.it/}
+        % \item\label{addr:caen}
+        % Caen Sp.A.:
+        % Via della Vetraia, 11, 55049 Viareggio LU - Italy;
+        % Phone: +39 0584 388398;
+        % \url{https://www.caen.it/}
         % \item\label{addr:keys}
         % Keysight Technologies: 
         % 1900 Garden of the Gods Road, Colorado Springs, CO 80907-3423 United States;
         % Phone: 1 800 829-4444;
         % \url{https://www.keysight.com}
-        Email: ortec.info@ametek.com
         \item\label{addr:dell}
         Dell Technologies:
         Dell Technologies
