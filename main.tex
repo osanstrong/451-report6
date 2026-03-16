@@ -131,9 +131,9 @@ This can be converted to a linear relationship by taking the natural logarithm o
     &= \ln(2K)+0.5\left[\ln(2\ln(2))-\ln(E)\right]\\
 \end{align*}
 \begin{equation}\label{eq:res-log}
-    \ln(R(E)) &= \ln(2K)+0.5\ln(2\ln(2))-0.5\ln(E)
+    \ln(R(E)) = \ln(2K)+0.5\ln(2\ln(2))-0.5\ln(E)
 \end{equation}
-which means that, for the natural logarithms of the resolutions and energies of a set of peaks, a linear relationship can be expected with a slope of -0.5.
+which means that, for the natural logarithms of the resolutions and energies of a set of peaks, a linear relationship can be expected with a slope of -0.5.\\
 
 \subsubsection{Decay Correction}
 Often, measurements must be taken some time after the moment of interest, such as measuring activities of radiopharmaceuticals in an animal from an autopsy.
@@ -153,8 +153,21 @@ Since decay properties are usually recorded as half life $t_{\frac{1}{2}}$, this
 \end{equation}
 
 \subsection{Gamma Attenuation}
+For each mode of interaction with material, a gamma ray has some exponential probability of traversing a distance $x$ in that material: $\exp(-\tau x)$ for the photoelectric effect, $\exp(-\sigma x)$ for Compton scattering, and $\exp(-kx)$ for the photoelectric effect\cite{npre_lab_6_manual_2025}, where $\tau$, $\sigma$, and $k$ are the photoelectric, Compton, and pair production linear attenuation coefficients, respectively.
+This results in a residual intensity $I$ from the initial intensity $I_0$ based on the combination of the three\cite{npre_lab_6_manual_2025}:
+\begin{equation}
+    \label{eq:tot-atten}
+    I=I_0e^{-\tau x}e^{-\sigma x}E^{-kx}=I_0e^{-\mu x}
+\end{equation}
+where $\mu$ is the \emph{total} linear attenuation coefficient.\\
 
+Based on this exponential relationship, we would expect the logarithm of the intensity to follow a linear relationship $y~mx+b$ with distance, where the negative slope $-m$ corresponds to the linear attenuation coefficient, and the exponential of the intercept $e^b$ to the initial intensity $I_0$.\\ 
+
+To account for variations in material density and state, databases often instead record values for mass attenuation coefficients $\mu\rho^{-1}$\cite{noauthor_nist_nodate}, with units of area per unit mass.\\
+
+To experimentally measure attenuation, it is important to properly collimate the incoming beam of gamma rays, to minimize the detection of gamma rays which scatter into a different direction in the material, such as by placing the source behind lead bricks with thin pinholes facing the detector.\\
 \section{Experimental Procedure}\label{sec:methods}
+Two experiments were conducted involving a NaI(Tl) inorganic scintillator
 \section{Experimental Results}\label{sec:results}
 In this section, we detail the results of both experiments.
 \subsection{Experiment 1: Collection of Spectra}
@@ -221,14 +234,14 @@ Using tabulated half lives of each isotope\cite{noauthor_livechart_nodate}, we e
 \defplot{I_v_E}{The integrated intensity of observed photopeaks, decay corrected to original activity in 2017, compared to the respective energy of each peak.}
 
 \FloatBarrier
-Using Eq.~\ref{}
-\defplot{r_V_lnE}{The normalized resolution $R$ of each peak, compared to the logarithm of energy $ln(E)$.}
+Using Eq.~\ref{eq:resol} and a linear least squares regression, we compared the relationship between peak centroid energy and normalized peak resolution for the observed photopeaks, which can be viewed in \figref{r_v_lnE}.
+\defplot{r_v_lnE}{The normalized resolution $R$ of each peak, compared to the logarithm of energy $ln(E)$.}
 
 
 \FloatBarrier
 \subsection{Experiment 2: Attenuated Spectra}
 We measured the intensity of the 1332.5~keV peak in spectra taken of the \CoSrc source attenuated through different thicknesses of iron, aluminum, and lead, as well as for the bare source.
-Using these intensities after attenuation through different thicknesses of each material, we applied a weighted least squares regression\cite{noauthor_131_nodate} of the natural logarithm of peak intensity over attenuation distance to fit an exponential attenuation model to each material's observations.
+Using these intensities after attenuation through different thicknesses of each material, we applied a weighted least squares regression\cite{noauthor_131_nodate} (weighted by variance, to prioritize more certain measurements) of the natural logarithm of peak intensity over attenuation distance to fit an exponential attenuation model to each material's observations.
 \figref{att_Al} shows the observed gamma attenuation in aluminum, \figref{att_Fe} in iron, and \figref{att_Pb} in lead.\\
 
 \defplot{att_Al}{Intensity of the 1332.5~keV peak in spectra of the \CoSrc source after attenuation through different thicknesses of aluminum.}
@@ -253,7 +266,8 @@ These values may be found in Table~\ref{tab:atten}.
 \end{table}
 \FloatBarrier
 \section{Discussion}\label{sec:disc}
-
+In this section, we discuss the implications of experimental results in more detail.
+\subsection{Experiment 1: }
 \subsection{Experiment 2: Atttenuation}
 For all three materials, we observe a convincing linear relationship between the distance of attenuation and the natural logarithm of peak intensity, validating the model of exponential attenuation.
 The observed linear attenuation coefficients between each material seem to be of similar magnitude, with the denser iron and lead having higher linear attenuation (0.581~cm$^{-1}$, 0.606~cm$^{-1}$) than aluminum (0.150~cm$^{-1}$).
