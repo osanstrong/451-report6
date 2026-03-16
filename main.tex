@@ -167,7 +167,35 @@ To account for variations in material density and state, databases often instead
 
 To experimentally measure attenuation, it is important to properly collimate the incoming beam of gamma rays, to minimize the detection of gamma rays which scatter into a different direction in the material, such as by placing the source behind lead bricks with thin pinholes facing the detector.\\
 \section{Experimental Procedure}\label{sec:methods}
-Two experiments were conducted involving a NaI(Tl) inorganic scintillator
+\FloatBarrier
+Two experiments were conducted involving a NaI(Tl) inorganic scintillator; an integrated photomultiplier tube (PMT), bias supply, preamplifier, and multichannel analyzer (MCA); a USB-B cable; and a computer.
+For both experiments, we constructed a system similarly to described in \figref{Lab6_diag} and shown in \figref{Lab6_setup} to measure gamma spectra with the inorganic scintillator.\\
+In experiment~1, we used this setup to measure the gamma spectra of background radiation; \NaSrc, \MnSrc, \CoSrc, \BaSrc, and \CsSrc sources; and an unknown source to identify.
+In experiment~2, we used the setup to measure the gamma spectra of a \CoSrc source held a constant distance away from the detector, attenuated by different thicknesses of intermediately placed aluminum, iron, and lead blocks, to characterize gamma attenuation in these materials.
+Further details on the specific devices and materials used may be found in Appendix~\ref{app:equip}.\\
+
+\defplot{Lab6_diag}{A diagram of the system constructed for both experiments in this laboratory. Figure sourced from lab manual\cite{npre_lab_6_manual_2025}. Unlike in this diagram, an Ortec digiBASE integrated ``All-in-One'' device was used in lieu of discrete PMT, bias supply, preamplifier, amplifier, or MCA.}
+\defplot{Lab6_setup}{The experimental setup used in this laboratory.}
+
+To perform a spectrum measurement for a given target arrangement, we opened the program Maestro in the computer without calibrating it, set the target time, and recorded the spectrum over that set time, marking regions of interest to analyze peak information such as centroid, integral intensity, intensity uncertainty, and FWHM in Maestro.
+As Maestro does not directly provide uncertainty of its peak centroid estimates, we used the calibrated energy per bin width as the uncertainty of the centroid energy (i.e., assuming the estimate is within the span of a channel width on either side).\\
+
+\FloatBarrier
+\subsection{Experiment 1: Collection of Spectra}
+In this experiment, we performed 5-minute spectra measurements, as described above, of 1.0~\micCi sources of \NaSrc, \MnSrc, \CoSrc, \BaSrc, and \CsSrc, and one unknown radioisotope.
+For each source, we taped the source to the center of the scintillator's face, to maximize solid angle.
+In addition, we performed one 15-minute spectrum measurement with no source attached to the detector, to measure background radiation.\\
+
+Using these, we performed a calibration of spectrum bins to energy, to estimate the radioisotope composition of the unknown and background sources.
+
+\subsection{Experiment 2: Gamma Attenuation}
+In this experiment, we performed 5-minute measurements of a \CoSrc source held a constant distance away from the detector, attenuated by iron, aluminum, and lead in different thickness.
+Specifically, we measured one spectrum with only air between the source and the detector, and four measurements each for each material, with one, two, three and four plates of each material, for a total of 13 spectra measurements forming series of spectra attenuated by 5 distances in each material (including 0). 
+We used plates of iron 12.5~mm thick each, aluminum 25.4~mm thick each, and lead 7.2~mm thick each, for maximum attenuation thicknesses of 50~mm, 101.6~mm, and 28.8~mm, respectively.\\
+
+Using these measurements, we estimated linear attenuation coefficients of a chosen peak energy 1332.5~keV of gamma rays in each material.
+
+\FloatBarrier
 \section{Experimental Results}\label{sec:results}
 In this section, we detail the results of both experiments.
 \subsection{Experiment 1: Collection of Spectra}
@@ -178,7 +206,11 @@ In this section, we detail the results of both experiments.
 
 % Using the highest full-energy photopeak identifiable on each known spectrum, we found a mean calibration coefficient of 8.081 keV per bin, with standard deviation 0.401 keV per bin.\footnote{This is excluding a blank region of exactly 10 bins observed at the start of every spectrum.}\\
 Taking identifiable peaks on the known spectra, and comparing them to expected energy values, we applied a linear regression of expected energy and channel number, which can be seen in \figref{cal_reg}.
-We found a calibration coefficient $m$ of 7.686~keV per bin, and an offset $b$ of -45.651~keV.\\  
+We found a calibration coefficient $m$ of 7.686~keV per bin, and an offset $b$ of -45.651~keV, yielding the following relationship between channel number $n_c$ and energy $E$:\\  
+\begin{equation}
+    \label{eq:calib}
+    E\approx mn_c + b \approx 7.686\mathrm{\frac{keV}{bin}} - 45.651~\mathrm{keV}
+\end{equation}
 
 \defplot{cal_reg}{The peaks identified on measured spectra, compared to their theoretical energy values.}
 
@@ -227,6 +259,11 @@ Unknown & \na & $654.67\pm7.69$~keV & 13.53~keV & 5.75 \\
     \end{tabular}
 \end{table}
 
+We could not identify a feasible peak for the predicted \BaSrc 382~keV peak, as the nearest peak was too far absorbed by the nearby 356~keV peak to find useful data, resulting in a non-physical negative intensity seen in \figref{miss_382}.
+
+\defplot{miss_382}{The nearest spectrum peak in the \BaSrc spectrum to an expected 382~keV peak. Note how Gaussian peak analysis yields a non-physical negative intensity, not allowing for meaningful matching of this peak on the spectrum.}
+
+
 \FloatBarrier
 
 Using tabulated half lives of each isotope\cite{noauthor_livechart_nodate}, we estimated the decay corrected count rates (assuming constant detector efficiency and layout) at each emission level, and plot these compared to peak energy in \figref{I_v_E}.\\
@@ -267,7 +304,9 @@ These values may be found in Table~\ref{tab:atten}.
 \FloatBarrier
 \section{Discussion}\label{sec:disc}
 In this section, we discuss the implications of experimental results in more detail.
-\subsection{Experiment 1: }
+\subsection{Experiment 1: Measurement of Spectra}
+The calibration of 
+
 \subsection{Experiment 2: Atttenuation}
 For all three materials, we observe a convincing linear relationship between the distance of attenuation and the natural logarithm of peak intensity, validating the model of exponential attenuation.
 The observed linear attenuation coefficients between each material seem to be of similar magnitude, with the denser iron and lead having higher linear attenuation (0.581~cm$^{-1}$, 0.606~cm$^{-1}$) than aluminum (0.150~cm$^{-1}$).
@@ -301,7 +340,7 @@ Where a detail could not be identified for a given device, it is replaced with `
         % GM Pulse Inverter & Spectrum Techniques\sref{addr:spect} & 2017 GPI & \na & \na \\
         Multichannel Analyzer & Ortec\sref{addr:ortec} & EasyMCA & Inventory \# & P10F79090 \\
         % Alpha Spectrometer & Ortec\sref{addr:ortec} & Model 7401, Si surface barrier detector & Property \# & NE 759377\\
-        All Sources & Spectrum\sref{addr} & 1.0~\micCi Edu. Source & Year & 2017 \\
+        All Sources & Spectrum\sref{addr:spect} & 1.0~\micCi Edu. Source & Year & 2017 \\
         % Vacuum Pump & Unknown & \na & \na & \na \\
         % Mylar Sheets & Unknown & $5\times3.6$~microns thick & \na & \na \\
         % Aluminum Sheets & Unkown & $5\times18$~microns thick & \na & \na \\
