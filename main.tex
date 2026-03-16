@@ -73,12 +73,67 @@ In the photoelectric effect, dominant in high-z materials for lower energy gamma
 Since electron binding energy is typically negligible compared to that of the gamma ray, this results in a detector peak at approximately the original energy of the impinging gamma ray.\\
 
 In the Compton effect, the gamma ray elastically scatters off of the dislodged electron, imparting from a range of energies depending on angle, which can be found using relativistic kinematics.
-This energies range from a minimum of zero to the Compton edge, at the maximum energy such a Compton electron can have\cite{npre_lab_6_manual_2025}:
+This plateau-like distribution of energies ranges from a minimum of zero to the Compton edge, the maximum energy such a Compton electron can have\cite{npre_lab_6_manual_2025}:
 \begin{equation}\label{eq:comp-edge}
     E_{Compton, max} = E - \frac{E}{1+\frac{2E}{m_ec^2}}
 \end{equation}
-where 
+where $E$ is the original gamma energy, $m_e$ the rest mass of an electron and $c$ the speed of light.\\
+
+In addition to this distribution of Compton energies, a ``backscatter'' peak may often be visible, corresponding to the minimum energy of the scattered photon\cite{npre_lab_6_manual_2025}:
+\begin{equation}
+    \label{eq:backscat}
+    E_{backscatter} = \frac{E}{1+\frac{2E}{m_ec^2}}
+\end{equation}
+which arises from these recoil electrons leaving the crystal and being absorbed by the detector casing.\\
+
+Finally, for gamma rays with energy above 1022~keV (twice the rest mass energy of an electron $m_ec^2$), pair production can occur, with the photon spontaneously converting into an electron-positron pair in the electric field near a nucleus.
+Of the photon energy, 511~keV each are converted into the rest mass each of the electron and positron, with the remainder being split between the two as kinetic energy.
+These particles slow down and interact (or in the case of the positron, annihilate) with the material, and the annihilation produces a pair of 511~keV gamma rays which each either escape or deposit their own energy into the crystal.
+If both deposit their energy, then all the produced energy results in a signal equivalent to the full energy $E$, but if one annihilation gamma ray escapes, the signal contributes to a ``single-escape'' peak with that much less energy\cite{npre_lab_6_manual_2025}:
+\begin{equation}
+    \label{eq:sing-esc}
+    E_{single~escape} = E - m_ec^2
+\end{equation}
+and likewise a ``double-escape'' peak may be found as a result of events where both annihilation gamma rays escape\cite{npre_lab_6_manual_2025}:
+\begin{equation}
+    \label{eq:doub-esc}
+    E_{double~escape} = E - 2m_ec^2
+\end{equation}
+In addition to these gamma decay interactions, other radiation modes like positron decay (depositing a single annihilation peak of 511~keV\cite{noauthor_sodium_nodate}) can contribute to rich decay spectra for many isotopes, allowing the identification of radionuclides in a sample from its gamma spectrum and the spectrum features expected from known radioisotopes.
+\subsubsection{Calibration}
+A multichannel analyzer interprets events from a variable enrgy detector like a spectroscope and sorts them into different ranges of energy, or ``bins''. The exact relation between bin number and energy can vary from setup to setup, and must be calibrated using known radioisotope sources with clearly identifiable spectrum features.
+In this laboratory, a linear relation between event energy and channel number will be assumed, and several known features of various radioisotope spectra used to estimate this linear relationship using a least squares linear regression.
 \subsubsection{Resolution}
+Rather than each event resulting in a precisely consistent energy response from the detector, a spread distribution of energy will be observed \emph{peaking} at the centroid energy $E_0$.
+The shape and especially width of these peaks determines the useful resolution of the detector.
+This is typically normalized and measured as $R$, for a peak with full width at half maximum (FWHM) of $FWHM$ centered around centroid energy $E_0$\cite{npre_lab_6_manual_2025}:\\
+\begin{equation}\label{eq:resol}
+    R=\frac{FWHM}{E_0}
+\end{equation}
+
+If Poisson statistics may be assumed for the number of signal carrying events created, and sufficiently many of these events are created, the gamma ray peak shapes should have an approximately Gaussian form for a peak with total integral intensity (i.e. area) $A$ and standard deviation $\sigma$\cite{npre_lab_6_manual_2025}:
+\begin{equation}
+    G(E) = \frac{A}{\sigma\sqrt{2\pi}}exp\left(-\frac{(E-E_0)^2}{2\sigma^2}\right)
+\end{equation}
+where $G(E)$ describes the intensity contributed from the peak around centroid $E_0$ for an energy $E$.\\
+
+Solving for half maximum intensity of the Gaussian distribution, $FWHM=2\sqrt{2\ln(2)}\sigma$, and applying Poisson counting statistics, a proportional relationship between resolution and peak energy is expected\cite{npre_lab_6_manual_2025}:
+\begin{equation}
+    \label{eq:res-prop}
+    R(E) = 2K\sqrt{\frac{2\ln(2)}{E}}
+\end{equation}
+where $K$ is a proportional constant.
+This can be converted to a linear relationship by taking the natural logarithm of both sides:
+\begin{align*}
+    \ln(R(E)) &= \ln\left[2K\sqrt{\frac{2\ln(2)}{E}}\right]\\
+    &= \ln\left[2K\left({\frac{2\ln(2)}{E}}\right)^{+0.5}\right]\\
+    &= \ln(2K)+0.5\ln\left[\left({\frac{2\ln(2)}{E}}\right)\right]\\
+    &= \ln(2K)+0.5\left[\ln(2\ln(2))-\ln(E)\right]\\
+\end{align*}
+\begin{equation}\label{eq:res-log}
+    \ln(R(E)) &= \ln(2K)+0.5\ln(2\ln(2))-0.5\ln(E)
+\end{equation}
+which means that, for the natural logarithms of the resolutions and energies of a set of peaks, a linear relationship can be expected with a slope of -0.5.
 
 \subsubsection{Decay Correction}
 Often, measurements must be taken some time after the moment of interest, such as measuring activities of radiopharmaceuticals in an animal from an autopsy.
